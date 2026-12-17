@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MechLab – Engineering Mechanics Toolkit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7fb;--card:#fff;--tx:#14213d;--mut:#5b6478;--ac:#2f5bea;--ac2:#e8eeff;--bd:#dfe3ee;--ok:#0f8a5f;--bad:#c93a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1420;--card:#171e2e;--tx:#e8ecf6;--mut:#9aa5bd;--ac:#6d8dff;--ac2:#1f2a47;--bd:#2a3550;--ok:#43c79a;--bad:#ff7a7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1420;--card:#171e2e;--tx:#e8ecf6;--mut:#9aa5bd;--ac:#6d8dff;--ac2:#1f2a47;--bd:#2a3550;--ok:#43c79a;--bad:#ff7a7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{padding:28px 18px 8px;max-width:760px;margin:auto}
+h1{margin:0;font-size:1.7rem}h1 span{color:var(--ac)}
+header p{color:var(--mut);margin:6px 0 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 18px;max-width:760px;margin:auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:999px;font-size:.92rem;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:760px;margin:auto;padding:0 18px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:1.1rem}.hint{color:var(--mut);font-size:.88rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:block;font-size:.8rem;color:var(--mut)}
+input,select{width:100%;margin-top:3px;padding:9px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
+.row{margin-bottom:8px;font-weight:600;font-size:.85rem;color:var(--ac)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.res div{background:var(--ac2);border-radius:12px;padding:10px 12px}
+.res small{display:block;color:var(--mut);font-size:.75rem}.res b{font-size:1.08rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--mut);margin-top:10px}
+.tab{display:none}.tab.on{display:block}
+.btn{border:1px solid var(--bd);background:var(--ac2);color:var(--tx);padding:8px 12px;border-radius:10px;font-size:.88rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}.btn:disabled{opacity:.5}
+#ans{white-space:pre-wrap;line-height:1.6;margin-top:12px;font-size:.95rem}#pv{display:none;max-width:100%;max-height:260px;border-radius:12px;margin-top:12px;border:1px solid var(--bd)}
+#chat{max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}.msg{padding:9px 12px;border-radius:12px;white-space:pre-wrap;max-width:88%;font-size:.95rem;line-height:1.5}.msg.u{align-self:flex-end;background:var(--ac);color:#fff}.msg.b{align-self:flex-start;background:var(--ac2)}
+label.btn{display:inline-block;font-size:.88rem;cursor:pointer}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:10px 18px 30px}
+</style>
+</head>
+<body>
+<header>
+<h1>Mech<span>Lab</span></h1>
+<p>Engineering Mechanics toolkit: calculators, formulas and step-by-step help in one place.</p>
+</header>
+<nav id="nav"></nav>
+<main>
+<section class="tab on" id="t0">
+<div class="card"><h2>Two Forces (Parallelogram Law)</h2><p class="hint">θ = angle between the two forces. Shows step-by-step working.</p>
+<div class="grid"><label>F₁ (N)<input id="p1" type="number" value="100"></label><label>F₂ (N)<input id="p2" type="number" value="150"></label><label>Angle θ (°)<input id="pt" type="number" value="45"></label></div>
+<div class="res" id="r00" style="margin-top:12px"></div><div class="f" id="st" style="line-height:1.8"></div></div>
+</section>
+<section class="tab" id="tf">
+<div class="card"><h2>Friction</h2><p class="hint">Enter the values and the answer appears instantly, with working.</p>
+<div class="grid"><label>Case<select id="fc"><option value="inc">Inclined plane</option><option value="hor">Horizontal surface</option></select></label>
+<label>Weight W (N)<input id="W" type="number" value="500"></label>
+<label id="fl2">Incline angle θ (°)<input id="th" type="number" value="25"></label>
+<label>Coefficient μ<input id="mu" type="number" step="0.05" value="0.35"></label></div>
+<div class="res" id="rfr" style="margin-top:12px"></div><div class="f" id="fst" style="line-height:1.8"></div>
+<div class="f" style="margin-top:14px;line-height:1.8"><b>Formulas</b><br>F = μN (limiting friction)<br>Inclined: N = W cosθ, driving force = W sinθ<br>Slips if W sinθ &gt; μN, i.e. tanθ &gt; μ<br>Angle of repose φ = tan⁻¹ μ<br>Horizontal: N = W, slides if P &gt; μW</div></div>
+</section>
+<section class="tab" id="t4">
+<div class="card"><h2>Photo Solve (AI)</h2><p class="hint">Take a photo of the problem or choose one from your gallery, then tap Solve to get a step-by-step solution.</p>
+<div><button class="btn pri" id="camB" type="button">📷 Take photo with camera</button><label class="btn" for="pic">🖼 Choose from gallery</label></div>
+<input id="pic2" class="vh" type="file" accept="image/*" capture="environment"><input id="pic" class="vh" type="file" accept="image/*">
+<video id="vid" autoplay playsinline muted style="display:none;width:100%;max-height:340px;border-radius:12px;margin-top:12px;background:#000"></video>
+<div><button class="btn pri" id="capB" type="button" style="display:none">Capture</button><button class="btn" id="stopB" type="button" style="display:none">Close camera</button></div>
+<img id="pv" alt="Problem photo preview">
+<button class="btn pri" id="solve" style="margin-top:12px">Solve</button>
+<div id="ans"></div></div>
+</section>
+<section class="tab" id="tc">
+<div class="card"><h2>Mechanics Chat Bot</h2><p class="hint">Ask any engineering mechanics question: concepts, formulas or problems. You can also ask about a problem you solved in Photo Solve.</p>
+<div id="chat"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="cin" type="text" placeholder="Type your question..." style="margin-top:0"><button class="btn pri" id="csend" type="button" style="margin:0;flex:none">Send</button></div></div>
+</section>
+</main>
+<footer>Built for students. Always double-check your final answers manually.</footer>
+<script>
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0,fx=(v,d=2)=>(Math.abs(v)<1e-9?0:v).toFixed(d);
+const out=(id,items)=>$(id).innerHTML=items.map(i=>`<div><small>${i[0]}</small><b class="${i[2]||''}">${i[1]}</b></div>`).join('');
+const names=['Resultant','Friction','Photo Solve','Chat Bot'];
+$('nav').innerHTML=names.map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${x}</button>`).join('');
+$('nav').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.i==i));
+ document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k==i));calc()};
+function calc(){calcF();
+ calc2();
+}
+function calc2(){
+ const a=n('p1'),b=n('p2'),t=n('pt'),r=t*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+ const R2=a*a+b*b+2*a*b*c,R=Math.sqrt(Math.max(R2,0)),al=Math.atan2(b*s,a+b*c)*180/Math.PI,be=Math.atan2(a*s,b+a*c)*180/Math.PI;
+ out('r00',[['Resultant R (N)',fx(R)],['α from F₁ (°)',fx(al)],['β from F₂ (°)',fx(be)]]);
+ $('st').innerHTML=`R = √(F₁² + F₂² + 2F₁F₂ cosθ)<br>= √(${a}² + ${b}² + 2(${a}×${b} cos ${t}°))<br>= √(${fx(a*a,0)} + ${fx(b*b,0)} + ${fx(2*a*b*c)})<br>= √${fx(R2)}<br>= <b>${fx(R)} N</b><br><br>tan α = F₂ sinθ / (F₁ + F₂ cosθ)<br>= ${fx(b*s)} / (${a} + ${fx(b*c)})<br>= ${fx(b*s)} / ${fx(a+b*c)}<br>= ${fx(b*s/(a+b*c),4)}<br>α = tan⁻¹ = <b>${fx(al)}°</b><br><br>tan β = F₁ sinθ / (F₂ + F₁ cosθ)<br>= ${fx(a*s)} / ${fx(b+a*c)}<br>β = <b>${fx(be)}°</b>`;
+}
+let pf=null;
+$('pic').onchange=$('pic2').onchange=e=>{pf=e.target.files[0]||null;const pv=$('pv');if(pf){pv.src=URL.createObjectURL(pf);pv.style.display='block'}else pv.style.display='none';$('ans').textContent=''};
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)})}
+let stream=null;
+async function openCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('vid').srcObject=stream;$('vid').style.display='block';$('capB').style.display='';$('stopB').style.display=''}catch(e){$('ans').textContent='Camera access was blocked. Allow the camera permission, or choose a photo from the gallery.';try{$('pic2').click()}catch(x){}}}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').style.display='none';$('capB').style.display='none';$('stopB').style.display='none'}
+$('camB').onclick=openCam;$('stopB').onclick=stopCam;
+$('capB').onclick=()=>{const v=$('vid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{if(!b)return;pf=b;const pv=$('pv');pv.src=URL.createObjectURL(b);pv.style.display='block';$('ans').textContent='';stopCam()},'image/jpeg',.9)};
+let lastSol='',hist=[];
+function calcF(){
+ const k=$('fc').value,W=n('W'),v=n('th'),mu=n('mu');
+ $('fl2').firstChild.textContent=k=='inc'?'Incline angle θ (°)':'Applied force P (N)';
+ let items,tx;
+ if(k=='inc'){const t=v*Math.PI/180,N=W*Math.cos(t),par=W*Math.sin(t),Fm=mu*N,slip=par>Fm;
+  items=[['Normal N (N)',fx(N)],['Along plane W sinθ (N)',fx(par)],['Max friction μN (N)',fx(Fm)],['Angle of repose (°)',fx(Math.atan(mu)*180/Math.PI)],['Status',slip?'Block slides':'Block stays',slip?'bad':'ok'],['Friction acting (N)',fx(slip?Fm:par)]];
+  tx=`N = W cosθ = ${W} × cos ${v}° = ${fx(N)} N<br>W sinθ = ${W} × sin ${v}° = ${fx(par)} N<br>Fmax = μN = ${mu} × ${fx(N)} = ${fx(Fm)} N<br>${fx(par)} ${slip?'&gt;':'≤'} ${fx(Fm)}, so <b>${slip?'the block slides':'the block stays at rest'}</b><br>φ = tan⁻¹ μ = ${fx(Math.atan(mu)*180/Math.PI)}°`}
+ else{const Fm=mu*W,mv=v>Fm;
+  items=[['Normal N (N)',fx(W)],['Max friction μN (N)',fx(Fm)],['Applied force P (N)',fx(v)],['Status',mv?'Block moves':'Block stays',mv?'bad':'ok'],['Friction acting (N)',fx(mv?Fm:v)]];
+  tx=`N = W = ${W} N<br>Fmax = μN = ${mu} × ${W} = ${fx(Fm)} N<br>P = ${v} N ${mv?'&gt;':'≤'} ${fx(Fm)} N, so <b>${mv?'the block moves':'the block stays at rest'}</b>`}
+ out('rfr',items);$('fst').innerHTML=tx}
+function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
+async function api(body){
+ const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw new Error(j.error||('Server error '+r.status));
+ return j}
+function toB64(b){return new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=()=>rej(new Error('Could not read the photo'));f.readAsDataURL(b)})}
+async function send(){
+ const inp=$('cin'),q=inp.value.trim();if(!q)return;
+ inp.value='';addMsg(q,'u');hist.push({role:'user',content:q});
+ const bub=addMsg('...','b');$('csend').disabled=true;
+ let w=hist.slice(-12);while(w.length&&w[0].role!=='user')w.shift();
+ try{const r=await api({mode:'chat',messages:w,context:lastSol.slice(0,3000)});bub.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+ catch(err){bub.textContent='Something went wrong: '+((err&&err.message)||'please try again');hist.pop()}
+ $('csend').disabled=false}
+$('csend').onclick=send;$('cin').onkeydown=e=>{if(e.key==='Enter')send()};
+$('solve').onclick=async()=>{
+ const o=$('ans'),btn=$('solve');
+ if(!pf){o.textContent='Please take or choose a photo of the problem first.';return}
+ btn.disabled=true;o.textContent='Solving...';
+ try{const img=await shrink(pf);const r=await api({mode:'solve',image:await toB64(img)});o.textContent=r.text;lastSol=r.text}
+ catch(err){o.textContent='Something went wrong: '+((err&&err.message)||'please try again')}
+ btn.disabled=false};
+document.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
